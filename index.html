@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logan Whitner Portfolio</title>
+<meta name="description" content="Digital portfolio for Logan Whitner, a mechanical engineering student at CU Boulder: about, résumé, projects and future work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+:root { color-scheme: light; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+/* Layout: one long scroll that reads like the Nutriki poster. Mint ground, green ribbon banners, fruit-pattern bands at top and bottom, leaf dividers between sections so each one leads into the next. */
+:root {
+  --bg: #f0faf1;
+  --bg2: #e1f2e5;
+  --surface: #ffffff;
+  --paper: #f0faf1;
+  --fg: #10261a;
+  --muted: #3f5c4b;
+  --green: #067940;
+  --on-green: #ffffff;
+  --panel: #67b28b;
+  --on-panel: #0b2417;
+  --line: #067940;
+  --soft-line: #b9dcc5;
+  --leaf: #8fcca8;
+  --accent: #05703a;
+  --font-display: "Jost", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1912;
+    --bg2: #112419;
+    --surface: #15291e;
+    --fg: #e6f3e9;
+    --muted: #a3c0ae;
+    --green: #0b7d43;
+    --panel: #1f4a34;
+    --on-panel: #e6f3e9;
+    --line: #2c8a58;
+    --soft-line: #25402f;
+    --leaf: #2f7a52;
+    --accent: #6fd49b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1912;
+  --bg2: #112419;
+  --surface: #15291e;
+  --fg: #e6f3e9;
+  --muted: #a3c0ae;
+  --green: #0b7d43;
+  --panel: #1f4a34;
+  --on-panel: #e6f3e9;
+  --line: #2c8a58;
+  --soft-line: #25402f;
+  --leaf: #2f7a52;
+  --accent: #6fd49b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+
+/* Fruit-pattern bands, cut from the poster border */
+.fruit { height: 56px; background: var(--paper) url("fruit-top.jpg") repeat-x center / auto 56px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+.fruit.bottom { height: 80px; background-image: url("fruit-bottom.jpg"); background-size: auto 80px; }
+
+/* Header */
+.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 3px solid var(--green); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 10px; }
+.site .who { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--green); }
+:root[data-theme="dark"] .site .who { color: var(--accent); }
+.site nav { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.site nav a { font-family: var(--font-display); font-weight: 500; color: var(--fg); text-decoration: none; padding: 4px 0; border-bottom: 3px solid transparent; }
+.site nav a:hover, .site nav a[aria-current="true"] { border-bottom-color: var(--green); }
+
+/* Ribbon banners (poster headers) */
+.ribbon { display: inline-block; background: var(--green); color: var(--on-green); font-family: var(--font-display); font-weight: 500; padding: 8px 40px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%); }
+h2.ribbon { font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
+h3.ribbon { font-size: 1.15rem; padding: 6px 32px; }
+.ribbon.xl { font-size: clamp(2.6rem, 9vw, 4.8rem); font-weight: 500; padding: 8px clamp(32px, 6vw, 64px) 12px; line-height: 1.05; }
+
+/* Sections and leaf dividers */
+section { padding-block: 56px 24px; scroll-margin-top: 64px; }
+.sec-head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 28px; }
+.lede { max-width: 42em; color: var(--muted); }
+.divider { display: flex; align-items: center; gap: 16px; color: var(--leaf); margin-block: 40px 0; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 2px; background: var(--soft-line); }
+.divider svg { width: 96px; height: 40px; flex: none; }
+.next { margin-top: 28px; text-align: right; font-family: var(--font-display); font-weight: 500; }
+.next a { text-decoration: none; }
+.next a:hover { text-decoration: underline; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 48px; align-items: center; padding-block: 56px 24px; }
+.hero .copy { display: grid; gap: 22px; justify-items: start; min-width: 0; }
+.hero .role { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.15rem, 2.6vw, 1.5rem); }
+.hero .intro { max-width: 34em; color: var(--muted); font-size: 1.1rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; font-family: var(--font-display); font-weight: 600; text-decoration: none; padding: 10px 22px; border: 3px solid var(--green); background: var(--green); color: var(--on-green); border-radius: 4px; cursor: pointer; font-size: 1rem; }
+.btn.alt { background: transparent; color: var(--fg); }
+.btn:hover { filter: brightness(1.12); }
+.thumb { display: block; width: 240px; max-width: 100%; text-decoration: none; color: var(--fg); justify-self: center; }
+.thumb img { border: 3px solid var(--green); background: var(--paper); }
+.thumb span { display: block; margin-top: 8px; font-family: var(--font-display); font-weight: 500; text-align: center; font-size: 0.95rem; }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+.about p + p { margin-top: 14px; }
+.facts { margin: 0; padding: 0; list-style: none; background: var(--panel); color: var(--on-panel); border-radius: 6px; }
+.facts li { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.35); }
+.facts li:last-child { border-bottom: 0; }
+.facts b { font-family: var(--font-display); min-width: 7.5em; }
+
+/* Résumé */
+.sheet { background: var(--surface); border: 3px solid var(--green); border-radius: 4px; padding: clamp(20px, 4vw, 40px); display: grid; gap: 32px 48px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.sheet h3 { font-size: 1.25rem; color: var(--green); border-bottom: 2px solid var(--soft-line); padding-bottom: 6px; margin-bottom: 14px; }
+:root[data-theme="dark"] .sheet h3 { color: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sheet h3, :root:not([data-theme="light"]) .site .who { color: var(--accent); } }
+.sheet .col { display: grid; gap: 28px; align-content: start; min-width: 0; }
+.sheet .full { grid-column: 1 / -1; }
+.job + .job, .edu + .edu { margin-top: 18px; }
+.job b, .edu b { font-family: var(--font-display); font-size: 1.05rem; }
+.job .meta, .edu .meta { color: var(--muted); font-size: 0.95rem; }
+.sheet ul { margin: 8px 0 0; padding-left: 1.2em; }
+.sheet li + li { margin-top: 4px; }
+.skills { display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { background: var(--bg2); border: 1px solid var(--soft-line); border-radius: 999px; padding: 2px 14px; font-size: 0.95rem; }
+
+/* Project cards and panels */
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.card { background: var(--surface); border: 3px solid var(--green); border-radius: 4px; padding: 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card .ico { width: 56px; height: 56px; color: var(--green); }
+:root[data-theme="dark"] .card .ico { color: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card .ico { color: var(--accent); } }
+.card h3 { font-size: 1.3rem; }
+.card .note { color: var(--muted); font-size: 0.92rem; padding-top: 10px; border-top: 1px solid var(--soft-line); }
+.card.slot { background: transparent; border-style: dashed; }
+.card.slot h3 { color: var(--muted); }
+.panel { background: var(--panel); color: var(--on-panel); border-radius: 6px; padding: 20px 22px; min-width: 0; }
+.panel h4 { font-size: 1.1rem; margin-bottom: 4px; }
+.panel p { font-size: 0.97rem; }
+.boxed { border: 3px solid var(--green); background: var(--surface); border-radius: 4px; padding: 22px; }
+
+/* Nutriki feature */
+.feature { background: var(--bg2); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 40px max(16px, env(safe-area-inset-left, 0px)) 48px; margin-top: 8px; }
+.feature .stack { display: grid; gap: 40px; }
+.team { color: var(--muted); font-size: 0.97rem; }
+.stats { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-top: 18px; }
+.stat b { display: block; font-family: var(--font-display); font-size: clamp(2.6rem, 7vw, 3.6rem); line-height: 1; color: var(--green); font-weight: 700; }
+:root[data-theme="dark"] .stat b { color: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stat b { color: var(--accent); } }
+.sub { display: grid; gap: 18px; justify-items: start; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); counter-reset: s; width: 100%; }
+.steps li { counter-increment: s; background: var(--surface); border: 2px solid var(--green); border-radius: 4px; padding: 14px 16px; min-width: 0; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: var(--on-green); font-family: var(--font-display); font-weight: 600; margin-bottom: 8px; }
+.steps b { display: block; font-family: var(--font-display); }
+.steps span { font-size: 0.93rem; color: var(--muted); }
+.figs { display: grid; gap: 18px; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: stretch; }
+figure { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+figure .frame { background: var(--paper); border: 3px solid var(--green); border-radius: 4px; padding: 12px; display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+figure .frame img { max-height: 420px; width: auto; height: auto; max-width: 100%; object-fit: contain; }
+figcaption { font-size: 0.92rem; color: var(--muted); margin: 0; flex: none; }
+.scroll { overflow-x: auto; background: var(--paper); border: 3px solid var(--green); border-radius: 4px; padding: 12px; width: 100%; }
+.scroll img { min-width: 640px; width: 100%; }
+.split { display: grid; gap: 24px 32px; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.mats { display: grid; gap: 12px; }
+.table-wrap { overflow-x: auto; width: 100%; max-width: 520px; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); font-variant-numeric: tabular-nums; }
+th, td { border: 2px solid var(--green); padding: 8px 14px; text-align: left; }
+th { font-family: var(--font-display); background: var(--bg2); }
+tr.total td { font-weight: 700; }
+.two { display: grid; gap: 18px; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.panel ul { margin: 6px 0 0; padding-left: 1.2em; }
+.poster-full { width: 100%; max-width: 640px; }
+
+/* Contact */
+.contact { display: grid; gap: 14px; justify-items: start; }
+.mail { font-family: var(--font-display); font-size: clamp(1.2rem, 4vw, 1.7rem); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.copied { font-size: 0.95rem; color: var(--muted); min-height: 1.4em; }
+footer { padding-block: 32px 0; color: var(--muted); font-size: 0.93rem; text-align: center; }
+
+@media (max-width: 760px) {
+  .hero, .about, .sheet, .split { grid-template-columns: minmax(0, 1fr); }
+  .thumb { width: 200px; }
+  .hero .thumb { order: -1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="sprig" viewBox="0 0 96 40">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20h88"/>
+      <path d="M22 20c-2-8 2-14 8-16 2 7 0 13-8 16z"/>
+      <path d="M22 20c-2 8 2 14 8 16 2-7 0-13-8-16z"/>
+      <path d="M44 20c-2-9 2-16 8-18 2 8 0 15-8 18z"/>
+      <path d="M44 20c-2 9 2 16 8 18 2-8 0-15-8-18z"/>
+      <path d="M68 20c-2-8 2-14 8-16 2 7 0 13-8 16z"/>
+      <path d="M68 20c-2 8 2 14 8 16 2-7 0-13-8-16z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="fruit" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="who" href="#top">Logan Whitner</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#resume">Résumé</a>
+      <a href="#projects">Projects</a>
+      <a href="#future">Future work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div class="copy">
+      <h1 class="ribbon xl">Logan Whitner</h1>
+      <p class="role">Mechanical engineering student at CU Boulder</p>
+      <p class="intro">I design in SolidWorks, build the prototype, and test it until it holds up. This site collects my résumé and the projects I've built so far.</p>
+      <div class="btns">
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn alt" href="#resume">Read my résumé</a>
+      </div>
+    </div>
+    <a class="thumb" href="#nutriki" aria-label="Jump to the Nutriki project">
+      <img src="poster-preview.jpg" width="1100" height="1776" alt="The Nutriki project poster: green banners, a wooden kiosk stand and process diagrams on a mint background">
+      <span>Featured: Nutriki ↓</span>
+    </a>
+  </div>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#sprig"/></svg></div>
+
+  <section id="about">
+    <div class="sec-head"><h2 class="ribbon">About me</h2></div>
+    <div class="about">
+      <div>
+        <p>I'm a mechanical engineering student at the University of Colorado Boulder. I like projects where something has to work in the real world: a remote-controlled arm that picks up sand and rocks, an autonomous rover, a solar oven, and a food kiosk built for campus food courts.</p>
+        <p>I've also worked on a golf and tennis grounds crew, where I kept equipment running and fixed problems as they came up, and on an events production team. Both taught me to work as part of a crew and to troubleshoot under time pressure.</p>
+        <p>I'm looking for an internship or part-time role where I can apply my technical skills and learn from a team.</p>
+      </div>
+      <ul class="facts" aria-label="Quick facts">
+        <li><b>School</b><span>University of Colorado Boulder</span></li>
+        <li><b>Degree</b><span>B.S. Mechanical Engineering (Open Option Engineering)</span></li>
+        <li><b>Graduating</b><span>2030 (expected)</span></li>
+        <li><b>Tools</b><span>SolidWorks, prototyping, repair</span></li>
+        <li><b>Looking for</b><span>Internship or part-time role</span></li>
+      </ul>
+    </div>
+    <p class="next"><a href="#resume">Next: Résumé ↓</a></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#sprig"/></svg></div>
+
+  <section id="resume">
+    <div class="sec-head">
+      <h2 class="ribbon">Résumé</h2>
+      <p class="lede">The short version of what I've studied, built and worked on.</p>
+    </div>
+    <div class="sheet">
+      <div class="col">
+        <div>
+          <h3>Objective</h3>
+          <p>Mechanical engineering student at CU Boulder with hands-on experience building robots and prototypes, using SolidWorks, and keeping equipment running. Seeking an internship or part-time role where I can apply technical skills and learn from a team.</p>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <div class="edu">
+            <b>University of Colorado Boulder</b>
+            <div class="meta">Boulder, CO</div>
+            <p>B.S. Mechanical Engineering (Open Option Engineering), expected graduation 2030</p>
+          </div>
+        </div>
+        <div class="skills">
+          <h3>Skills</h3>
+          <div><b>Technical</b>
+            <div class="chips"><span class="chip">SolidWorks</span><span class="chip">Mechanical design and prototyping</span><span class="chip">Maintenance and repair</span></div>
+          </div>
+          <div><b>Interpersonal</b>
+            <div class="chips"><span class="chip">Leadership</span><span class="chip">Teamwork</span><span class="chip">Engaged learner</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div>
+          <h3>Experience</h3>
+          <div class="job">
+            <b>Maintenance Grounds Crew</b>
+            <div class="meta">Littleton Golf and Tennis · 1 year</div>
+            <ul>
+              <li>Maintained grounds and equipment, troubleshooting and repairing issues as they came up</li>
+              <li>Worked as part of a crew to keep the facility in working order</li>
+            </ul>
+          </div>
+          <div class="job">
+            <b>Production</b>
+            <div class="meta">LuSha Events · 1 year</div>
+            <ul>
+              <li>Worked on production for events and wedding design</li>
+              <li>Helped set up and execute events as part of a team</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3>Projects</h3>
+          <div class="job">
+            <b>Automated Food Kiosk</b>
+            <ul><li>Developed an automated food kiosk to recommend macros and calories for a student's meals, designed around the school's food courts</li></ul>
+          </div>
+          <div class="job">
+            <b>Remote-Controlled Robotic Gripping Arm</b>
+            <ul><li>Built a remote-controlled arm able to pick up a variety of objects, from sand to larger rocks, and stand a nail upright</li></ul>
+          </div>
+          <div class="job">
+            <b>Autonomous Rover</b>
+            <ul><li>Built an autonomous rover and took it to competition at Great Sand Dunes</li></ul>
+          </div>
+          <div class="job">
+            <b>Solar Oven</b>
+            <ul><li>Designed and built a working solar oven</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="next"><a href="#projects">Next: Projects ↓</a></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#sprig"/></svg></div>
+
+  <section id="projects">
+    <div class="sec-head">
+      <h2 class="ribbon">Projects</h2>
+      <p class="lede">Starting with Nutriki, my most complete write-up, followed by the other things I've built.</p>
+    </div>
+  </section>
+</main>
+
+<div class="feature" id="nutriki">
+  <div class="wrap stack">
+    <div class="sub">
+      <h3 class="ribbon" style="font-size:clamp(1.8rem,5vw,2.8rem);padding:8px 44px">Nutriki</h3>
+      <p class="lede" style="color:var(--fg)">An automated food kiosk that recommends calories and macros for a student's meal, designed around the campus food courts. Built for GEEN 1400 with Professor Richardson.</p>
+      <p class="team">Team: Logan Whitner, Koi Anderson, Emma Baker, Santiago Chaves-Vasquez, Cai Jaffe</p>
+    </div>
+
+    <div class="sub">
+      <h3 class="ribbon">Background</h3>
+      <div class="boxed" style="width:100%">
+        <p>In 2026 so far, studies have shown that only 18.6% of college students eat the recommended 5 servings of fruits and vegetables per day, and that 44% of students drink soda daily. Nutriki aims to eliminate, or at least aid, in getting those numbers fixed in a simple way, by creating a food recommendation platform specifically designed for food courts.</p>
+        <div class="stats">
+          <div class="stat"><b>18.6%</b><span>of college students eat the recommended 5 servings of fruits and vegetables a day</span></div>
+          <div class="stat"><b>44%</b><span>of students drink soda daily</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="ribbon">Design requirements</h3>
+      <div class="grid" style="width:100%">
+        <div class="panel"><h4>Durability</h4><p>Withstand rowdy college students.</p></div>
+        <div class="panel"><h4>Easy to use</h4><p>Can't take up a lot of time, or people won't use it.</p></div>
+        <div class="panel"><h4>Incentive</h4><p>Why should people use it?</p></div>
+        <div class="panel"><h4>Appearance</h4><p>Appears reliable and up to date, even futuristic.</p></div>
+        <div class="panel"><h4>Autonomous</h4><p>Doesn't need to be moved, turned on or off. Self sustaining and self operating.</p></div>
+        <div class="panel"><h4>Size</h4><p>Accessible to most students despite height, and no more than a 3 by 3 foot area on the ground.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="ribbon">Design process</h3>
+      <ol class="steps">
+        <li><b>CAD design</b><span>Built around the requirements</span></li>
+        <li><b>Design reviews</b><span>PDR and CDR</span></li>
+        <li><b>Revise and change</b><span>Updated the CAD models</span></li>
+        <li><b>Manufacture</b><span>Built and assembled the stand</span></li>
+        <li><b>Test</b><span>Fittings and durability</span></li>
+      </ol>
+    </div>
+
+    <div class="sub">
+      <h3 class="ribbon">Final design</h3>
+      <div class="figs">
+        <figure>
+          <div class="frame"><img src="stand.png" width="626" height="576" alt="Labeled CAD of the kiosk stand: device holder, device cover, screws for stability, and two curved legs"></div>
+          <figcaption>The stand: two curved legs support a tilted top that holds the device and its cover.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="legs.jpg" width="700" height="896" alt="Render of the stand's two curved leg panels joined by a base"></div>
+          <figcaption>The leg panels, shaped so most students can reach the screen.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="holder.jpg" width="800" height="551" alt="Render of the device holder, a shallow wooden tray with a grid of dividers"></div>
+          <figcaption>The device holder, laser cut in birchwood.</figcaption>
+        </figure>
+      </div>
+      <div class="two">
+        <div class="panel"><h4>Materials</h4><ul><li>Legs: MDF plywood</li><li>Holder: birchwood</li><li>Cover: birchwood</li></ul></div>
+        <div class="panel"><h4>Assembly</h4><p>The pieces are screwed together for stability, so the stand stays put when bumped.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="ribbon">How it works</h3>
+      <p class="lede" style="color:var(--fg)">A student walks up, taps the screen and enters a few details. The system works out an optimized meal and shows it on the menu, then resets for the next person.</p>
+      <div class="scroll"><img src="functional.png" width="1053" height="477" alt="Functional diagram of the kiosk. 1.1 walk up. 2.1 tap to wake. 2.2 system turns on. 2.3 red light and green light system activates. 3.1 input height and gender. 3.2 calculator finds an optimized meal. 4.1 get suggested meal on the menu. 4.2 system displays meal. 4.3 reset button sends the website back to the beginning."></div>
+      <p class="team">Functional diagram: what the user does, and what the system does in response.</p>
+      <div class="scroll"><img src="logic.png" width="1142" height="382" alt="Logic diagram. Start, then input of gender, age and weight, then total calories advised, then a choice of food place from four options, then food option, total calories selected, calorie compare, and your menu, which loops back to start."></div>
+      <p class="team">Logic diagram: the website takes gender, age and weight, advises a calorie total, then compares the student's food picks against it.</p>
+    </div>
+
+    <div class="sub">
+      <h3 class="ribbon">User interface</h3>
+      <div class="split">
+        <figure>
+          <div class="frame"><img src="ui.jpg" width="800" height="1096" alt="Photo of the Nutriki website on the kiosk screen showing a recommended calorie amount of 2000, tabs for food places, and a checklist of menu items with calories"></div>
+        </figure>
+        <div class="panel">
+          <h4>The website</h4>
+          <p>Nutriki runs as a website. It shows the recommended calorie amount, then one tab per food court restaurant with each menu item and its calories. As the student ticks items, the page keeps a running calorie total to compare against the recommendation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="ribbon">Project budget</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Wood for stand</td><td>$31.07, from home</td></tr>
+            <tr><td>iPad for Nutriki</td><td>$0, sourced</td></tr>
+            <tr><td>Laser cutter</td><td>$20, at the ITLL</td></tr>
+            <tr class="total"><td>Total spent</td><td>$51.07</td></tr>
+            <tr class="total"><td>Budget</td><td>$73.93</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="ribbon">Testing procedures</h3>
+      <div class="two">
+        <div class="panel"><h4>Push test</h4><p>Push on the stand from varying heights to make sure it can withstand being bumped or run into.</p></div>
+        <div class="panel"><h4>Website test</h4><p>Run through the website with 2 separate groups of 10 to 20 students, each tested individually. Group 1 is told how the product works and tested on functionality. Group 2 knows nothing about it and navigates with no direction. Both tests include notes and user feedback afterward.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="ribbon">The full poster</h3>
+      <figure class="poster-full">
+        <div class="frame"><img src="poster-preview.jpg" width="1100" height="1776" alt="The complete Nutriki poster with all sections, as presented"></div>
+        <figcaption>The poster as presented in GEEN 1400.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="more" style="padding-top:48px">
+    <div class="sec-head">
+      <h3 class="ribbon">More builds</h3>
+      <p class="lede">Hands-on projects from before and alongside Nutriki.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 56h24M20 56V40l16-16"/><circle cx="20" cy="40" r="3"/><circle cx="36" cy="24" r="3"/><path d="M40 20l8-8M40 20l12 2"/></svg>
+        <h3>Remote-Controlled Robotic Gripping Arm</h3>
+        <p>A remote-controlled arm that can pick up a wide range of objects, from sand to larger rocks, and even stand a nail upright.</p>
+        <p class="note">Photos and a full write-up are coming.</p>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="26" width="40" height="14" rx="3"/><circle cx="20" cy="46" r="6"/><circle cx="44" cy="46" r="6"/><path d="M32 26V14h8"/></svg>
+        <h3>Autonomous Rover</h3>
+        <p>An autonomous rover that I built and took to competition at Great Sand Dunes.</p>
+        <p class="note">Photos and a full write-up are coming.</p>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44h44l-6 10H16z"/><path d="M16 44L8 24h28"/><circle cx="50" cy="14" r="5"/><path d="M50 4v3M60 14h-3M43 7l2 2M57 7l-2 2"/></svg>
+        <h3>Solar Oven</h3>
+        <p>A working solar oven that I designed and built.</p>
+        <p class="note">Photos and a full write-up are coming.</p>
+      </article>
+    </div>
+    <p class="next"><a href="#future">Next: Future work ↓</a></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#sprig"/></svg></div>
+
+  <section id="future">
+    <div class="sec-head">
+      <h2 class="ribbon">Future work</h2>
+      <p class="lede">Space for what comes next: class projects, design teams and builds of my own.</p>
+    </div>
+    <div class="grid">
+      <article class="card slot"><h3>Next project</h3><p>Open slot for the next build, with its design, photos and test results.</p></article>
+      <article class="card slot"><h3>Coursework</h3><p>Open slot for an engineering class project or lab.</p></article>
+      <article class="card slot"><h3>Service project</h3><p>Open slot for work done for a team or the community.</p></article>
+    </div>
+    <div class="sub" style="margin-top:32px">
+      <h3 class="ribbon">Where Nutriki goes next</h3>
+      <div class="grid" style="width:100%">
+        <div class="panel"><h4>Create more than one</h4><p>Since Nutriki is a website, it can run on any device.</p></div>
+        <div class="panel"><h4>Polish and nicer materials</h4><p>Metals and pricier materials would help meet the incentive and appearance requirements.</p></div>
+        <div class="panel"><h4>Preference tracking</h4><p>Track students' meal preferences so food courts can serve the meals students actually want and cut food waste.</p></div>
+      </div>
+    </div>
+    <p class="next"><a href="#contact">Next: Contact ↓</a></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#sprig"/></svg></div>
+
+  <section id="contact">
+    <div class="sec-head"><h2 class="ribbon">Contact</h2></div>
+    <div class="contact">
+      <p class="lede">I'm looking for an internship or part-time role. The best way to reach me is email.</p>
+      <span class="mail" id="emailText">loganwhitner.18@gmail.com</span>
+      <div class="btns">
+        <button class="btn" id="copyBtn" type="button">Copy email</button>
+        <a class="btn alt" href="mailto:loganwhitner.18@gmail.com">Open in mail app</a>
+      </div>
+      <p class="copied" id="copied" role="status"></p>
+    </div>
+  </section>
+
+  <footer>Logan Whitner · University of Colorado Boulder · Last updated December 2026</footer>
+</div>
+
+<div class="fruit bottom" aria-hidden="true"></div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn'), out = document.getElementById('copied'), txt = document.getElementById('emailText');
+  function selectText() {
+    try { var r = document.createRange(); r.selectNodeContents(txt); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    var email = txt.textContent.trim();
+    function fallback() { selectText(); out.textContent = 'Email selected. Copy it with your keyboard shortcut.'; }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () { out.textContent = 'Email copied.'; }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.site nav a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var targets = { about: 'about', resume: 'resume', projects: 'projects', nutriki: 'projects', more: 'projects', future: 'future', contact: 'contact' };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var key = targets[en.target.id];
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        if (key && map[key]) map[key].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    Object.keys(targets).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
